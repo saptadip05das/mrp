@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Requirement Planning (MRP) System</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0078D7;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    main {
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #0078D7;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+    button {
+      background-color: #0078D7;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background-color: #005bb5;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      text-align: center;
+      padding: 8px;
+    }
+    th {
+      background: #0078D7;
+      color: white;
+    }
+    .result {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Material Requirement Planning (MRP) Web Application</h1>
+</header>
+
+<main>
+  <h2>Input Data</h2>
+  <label>Product Name: </label>
+  <input type="text" id="product" placeholder="e.g. Product A"><br>
+
+  <label>Demand (units): </label>
+  <input type="number" id="demand" placeholder="e.g. 100"><br>
+
+  <label>Lead Time (weeks): </label>
+  <input type="number" id="leadTime" placeholder="e.g. 2"><br>
+
+  <label>Current Inventory: </label>
+  <input type="number" id="inventory" placeholder="e.g. 30"><br>
+
+  <label>Bill of Materials (BOM): </label>
+  <input type="number" id="bom" placeholder="Parts per Product e.g. 2"><br>
+
+  <button onclick="calculateMRP()">Calculate MRP</button>
+
+  <div class="result" id="result"></div>
+</main>
+
+<script>
+function calculateMRP() {
+  const product = document.getElementById("product").value || "Product";
+  const demand = parseInt(document.getElementById("demand").value);
+  const leadTime = parseInt(document.getElementById("leadTime").value);
+  const inventory = parseInt(document.getElementById("inventory").value);
+  const bom = parseInt(document.getElementById("bom").value);
+
+  if (isNaN(demand) || isNaN(leadTime) || isNaN(inventory) || isNaN(bom)) {
+    alert("Please fill all fields correctly!");
+    return;
+  }
+
+  const grossRequirement = demand * bom;
+  const netRequirement = grossRequirement - inventory;
+  const plannedOrder = netRequirement > 0 ? netRequirement : 0;
+
+  document.getElementById("result").innerHTML = `
+    <h2>MRP Results for ${product}</h2>
+    <table>
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>Gross Requirement</td><td>${grossRequirement}</td></tr>
+      <tr><td>Available Inventory</td><td>${inventory}</td></tr>
+      <tr><td>Net Requirement</td><td>${netRequirement > 0 ? netRequirement : 0}</td></tr>
+      <tr><td>Lead Time (weeks)</td><td>${leadTime}</td></tr>
+      <tr><td>Planned Order Release</td><td>${plannedOrder > 0 ? plannedOrder + " units (Order in week " + (4 - leadTime) + ")" : "No new order required"}</td></tr>
+    </table>
+  `;
+}
+</script>
+
+</body>
+</html>
